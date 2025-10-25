@@ -1,6 +1,7 @@
 <?php
 require_once '../config/database.php';
 include '../includes/header.php';
+include '../includes/nav.php';
 
 // Handle delete
 if (isset($_GET['delete'])) {
