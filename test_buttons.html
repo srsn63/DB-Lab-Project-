@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Test</title>
+    <style>
+        .btn { padding: 8px 16px; margin: 5px; cursor: pointer; border: none; border-radius: 4px; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        #output { margin-top: 20px; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Testing Parole Page Functions</h1>
+    
+    <div>
+        <button class="btn btn-primary" onclick="testOpenModal()">Test Open Modal</button>
+        <button class="btn btn-success" onclick="testUpdateStatus()">Test Update Status</button>
+        <button class="btn btn-danger" onclick="testConfirmDelete()">Test Confirm Delete</button>
+        <button class="btn btn-primary" onclick="testEditParole()">Test Edit Parole</button>
+    </div>
+    
+    <div id="output"></div>
+    
+    <!-- Include the global script -->
+    <script src="../js/script.js"></script>
+    
+    <!-- Include parole-specific functions -->
+    <script>
+        function editParole(parole) {
+            const getProp = (obj, ...keys) => {
+                for (const key of keys) {
+                    if (obj[key] !== undefined && obj[key] !== null) return obj[key];
+                    const lower = key.toLowerCase();
+                    if (obj[lower] !== undefined && obj[lower] !== null) return obj[lower];
+                }
+                return '';
+            };
+            
+            document.getElementById('output').innerHTML = `
+                <h3>editParole called!</h3>
+                <p>Parole ID: ${getProp(parole, 'Parole_ID', 'parole_id')}</p>
+                <p>Prisoner ID: ${getProp(parole, 'Prisoner_ID', 'prisoner_id')}</p>
+                <p>Status: ${getProp(parole, 'Status', 'status')}</p>
+            `;
+        }
+        
+        function updateParoleStatus(paroleId, status) {
+            if (confirm('Are you sure you want to ' + status.toLowerCase() + ' this parole application?')) {
+                document.getElementById('output').innerHTML = `
+                    <h3>updateParoleStatus called!</h3>
+                    <p>Parole ID: ${paroleId}</p>
+                    <p>New Status: ${status}</p>
+                    <p>(Form would be submitted here)</p>
+                `;
+            }
+        }
+        
+        // Test functions
+        function testOpenModal() {
+            document.getElementById('output').innerHTML = `
+                <h3>Testing openModal function</h3>
+                <p>Type: ${typeof openModal}</p>
+                <p>${typeof openModal === 'function' ? '✅ Function exists!' : '❌ Function not found!'}</p>
+            `;
+        }
+        
+        function testUpdateStatus() {
+            updateParoleStatus(123, 'Approved');
+        }
+        
+        function testConfirmDelete() {
+            document.getElementById('output').innerHTML = `
+                <h3>Testing confirmDelete function</h3>
+                <p>Type: ${typeof confirmDelete}</p>
+                <p>${typeof confirmDelete === 'function' ? '✅ Function exists!' : '❌ Function not found!'}</p>
+            `;
+            if (typeof confirmDelete === 'function') {
+                confirmDelete('test.php?id=123', 'Test Item');
+            }
+        }
+        
+        function testEditParole() {
+            const testParole = {
+                Parole_ID: 123,
+                Prisoner_ID: 456,
+                Status: 'Pending',
+                Application_Date: '2025-10-01',
+                Hearing_Date: '2025-11-15'
+            };
+            editParole(testParole);
+        }
+    </script>
+</body>
+</html>
